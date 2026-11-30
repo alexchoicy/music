@@ -3,6 +3,7 @@ import { useDropzone } from "react-dropzone";
 import type { Accept, DropzoneOptions } from "react-dropzone";
 
 import { Spinner } from "#/components/base/spinner";
+import { toastManager } from "#/components/base/toast";
 import { cn } from "#/lib/utils/styles";
 
 type UploadDropZoneProps = {
@@ -23,7 +24,18 @@ export function UploadDropZone({
 	onDrop,
 }: UploadDropZoneProps) {
 	const { getInputProps, getRootProps, isDragAccept, isDragReject } =
-		useDropzone({ accept, disabled: isProcessing, onDrop });
+		useDropzone({
+			accept,
+			disabled: isProcessing,
+			onDrop,
+			onDropRejected: (rejections) => {
+				toastManager.add({
+					type: "error",
+					title: `${rejections.length} ${rejections.length === 1 ? "file was" : "files were"} skipped`,
+					description: rejectDescription,
+				});
+			},
+		});
 
 	return (
 		<div

@@ -30,6 +30,8 @@ public class StoredFile
 
     public ICollection<ExtraAsset> ExtraAssets { get; set; } = [];
 
+    public ICollection<DropboxItem> DropboxItems { get; set; } = [];
+
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 }

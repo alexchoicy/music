@@ -11,6 +11,7 @@ public class User : IdentityUser
     public ICollection<Extra> CreatedExtras { get; set; } = [];
     public ICollection<TrackAudio> UploadedTrackAudios { get; set; } = [];
     public ICollection<Subtitle> CreatedSubtitles { get; set; } = [];
+    public ICollection<DropboxItem> DropboxItems { get; set; } = [];
 
     public ICollection<StoredFile> UploadedFiles { get; set; } = [];
 

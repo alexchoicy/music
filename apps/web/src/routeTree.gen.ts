@@ -17,6 +17,7 @@ import { Route as AuthedAlbumsIdRouteImport } from './routes/_authed/albums/$id'
 import { Route as AuthedConcertsIndexRouteImport } from './routes/_authed/concerts/index'
 import { Route as AuthedConcertsIdRouteImport } from './routes/_authed/concerts/$id'
 import { Route as AuthedCreateIndexRouteImport } from './routes/_authed/create/index'
+import { Route as AuthedDropboxIndexRouteImport } from './routes/_authed/dropbox/index'
 import { Route as AuthedPartiesIndexRouteImport } from './routes/_authed/parties/index'
 import { Route as AuthedPartiesIdRouteImport } from './routes/_authed/parties/$id'
 import { Route as AuthedPlaylistsIndexRouteImport } from './routes/_authed/playlists/index'
@@ -65,6 +66,11 @@ const AuthedConcertsIdRoute = AuthedConcertsIdRouteImport.update({
 const AuthedCreateIndexRoute = AuthedCreateIndexRouteImport.update({
   id: '/create/',
   path: '/create/',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedDropboxIndexRoute = AuthedDropboxIndexRouteImport.update({
+  id: '/dropbox/',
+  path: '/dropbox/',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
 const AuthedPartiesIndexRoute = AuthedPartiesIndexRouteImport.update({
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/albums/': typeof AuthedAlbumsIndexRoute
   '/concerts/': typeof AuthedConcertsIndexRoute
   '/create/': typeof AuthedCreateIndexRoute
+  '/dropbox/': typeof AuthedDropboxIndexRoute
   '/parties/': typeof AuthedPartiesIndexRoute
   '/playlists/': typeof AuthedPlaylistsIndexRoute
   '/settings/': typeof AuthedSettingsIndexRoute
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/albums': typeof AuthedAlbumsIndexRoute
   '/concerts': typeof AuthedConcertsIndexRoute
   '/create': typeof AuthedCreateIndexRoute
+  '/dropbox': typeof AuthedDropboxIndexRoute
   '/parties': typeof AuthedPartiesIndexRoute
   '/playlists': typeof AuthedPlaylistsIndexRoute
   '/settings': typeof AuthedSettingsIndexRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/_authed/albums/': typeof AuthedAlbumsIndexRoute
   '/_authed/concerts/': typeof AuthedConcertsIndexRoute
   '/_authed/create/': typeof AuthedCreateIndexRoute
+  '/_authed/dropbox/': typeof AuthedDropboxIndexRoute
   '/_authed/parties/': typeof AuthedPartiesIndexRoute
   '/_authed/playlists/': typeof AuthedPlaylistsIndexRoute
   '/_authed/settings/': typeof AuthedSettingsIndexRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/albums/'
     | '/concerts/'
     | '/create/'
+    | '/dropbox/'
     | '/parties/'
     | '/playlists/'
     | '/settings/'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/albums'
     | '/concerts'
     | '/create'
+    | '/dropbox'
     | '/parties'
     | '/playlists'
     | '/settings'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/_authed/albums/'
     | '/_authed/concerts/'
     | '/_authed/create/'
+    | '/_authed/dropbox/'
     | '/_authed/parties/'
     | '/_authed/playlists/'
     | '/_authed/settings/'
@@ -300,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/create'
       fullPath: '/create/'
       preLoaderRoute: typeof AuthedCreateIndexRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/dropbox/': {
+      id: '/_authed/dropbox/'
+      path: '/dropbox'
+      fullPath: '/dropbox/'
+      preLoaderRoute: typeof AuthedDropboxIndexRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
     '/_authed/parties/': {
@@ -385,6 +404,7 @@ interface AuthedRouteRouteChildren {
   AuthedAlbumsIndexRoute: typeof AuthedAlbumsIndexRoute
   AuthedConcertsIndexRoute: typeof AuthedConcertsIndexRoute
   AuthedCreateIndexRoute: typeof AuthedCreateIndexRoute
+  AuthedDropboxIndexRoute: typeof AuthedDropboxIndexRoute
   AuthedPartiesIndexRoute: typeof AuthedPartiesIndexRoute
   AuthedPlaylistsIndexRoute: typeof AuthedPlaylistsIndexRoute
   AuthedSettingsIndexRoute: typeof AuthedSettingsIndexRoute
@@ -403,6 +423,7 @@ const AuthedRouteRouteChildren: AuthedRouteRouteChildren = {
   AuthedAlbumsIndexRoute: AuthedAlbumsIndexRoute,
   AuthedConcertsIndexRoute: AuthedConcertsIndexRoute,
   AuthedCreateIndexRoute: AuthedCreateIndexRoute,
+  AuthedDropboxIndexRoute: AuthedDropboxIndexRoute,
   AuthedPartiesIndexRoute: AuthedPartiesIndexRoute,
   AuthedPlaylistsIndexRoute: AuthedPlaylistsIndexRoute,
   AuthedSettingsIndexRoute: AuthedSettingsIndexRoute,

@@ -51,6 +51,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<ListeningHistoryEntry> ListeningHistoryEntries { get; set; }
     public DbSet<PlaybackResumePoint> PlaybackResumePoints { get; set; }
 
+    public DbSet<DropboxItem> DropboxItems { get; set; }
+
     public DbSet<WorkerJob> WorkerJobs { get; set; }
 
     public void AddWorkerJob(WorkerJob job) => WorkerJobs.Add(job);

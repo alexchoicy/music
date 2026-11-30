@@ -446,6 +446,23 @@ export type CreatedApiKey = {
     token: string;
 };
 
+export type CreateDropboxItemRequest = {
+    clientReferenceId: string;
+    audio: FileRequest;
+    cover?: null | FileRequest;
+    metadata: DropboxTrackMetadata;
+};
+
+export type CreateDropboxItemResult = {
+    clientReferenceId: string;
+    fileName: string;
+    isSuccess?: boolean;
+    errorMessage?: null | string;
+    dropboxItemId?: null | number | string;
+    audio?: null | CreateAlbumTrackUploadItemResult;
+    cover?: null | CreateAlbumImageUploadItemResult;
+};
+
 export type CreatePartyRelationshipRequest = {
     targetPartyId: number | string;
     type: PartyRelationshipType;
@@ -519,6 +536,41 @@ export type CreditRequest = {
 };
 
 export type CreditType = 'Artist';
+
+export type DropboxItemListItem = {
+    dropboxItemId: number | string;
+    status: DropboxItemStatus;
+    audioFileObjectId: string;
+    fileName: string;
+    blake3Hash: string;
+    audioProcessingStatus: FileProcessingStatus;
+    sizeInBytes: number | string;
+    durationInMs?: null | number | string;
+    codec?: null | string;
+    lossless?: boolean;
+    audioSampleRate?: null | number | string;
+    bitsPerSample?: null | number | string;
+    coverUrl?: null | string;
+    metadata: DropboxTrackMetadata;
+    uploadedByUserName?: null | string;
+    createdAt: string;
+};
+
+export type DropboxItemStatus = 'Pending' | 'Resolved';
+
+export type DropboxTrackMetadata = {
+    title?: null | string;
+    album?: null | string;
+    artists?: Array<string>;
+    albumArtists?: Array<string>;
+    trackNumber?: null | number | string;
+    trackTotal?: null | number | string;
+    discNumber?: null | number | string;
+    discTotal?: null | number | string;
+    year?: null | number | string;
+    date?: null | string;
+    genres?: Array<string>;
+};
 
 export type ExtraAssetDetails = {
     assetId: string;
@@ -1901,6 +1953,66 @@ export type GetConcertsByIdResponses = {
 };
 
 export type GetConcertsByIdResponse = GetConcertsByIdResponses[keyof GetConcertsByIdResponses];
+
+export type GetDropboxData = {
+    body?: never;
+    path?: never;
+    query?: {
+        status?: DropboxItemStatus;
+    };
+    url: '/dropbox';
+};
+
+export type GetDropboxErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+};
+
+export type GetDropboxError = GetDropboxErrors[keyof GetDropboxErrors];
+
+export type GetDropboxResponses = {
+    /**
+     * OK
+     */
+    200: Array<DropboxItemListItem>;
+};
+
+export type GetDropboxResponse = GetDropboxResponses[keyof GetDropboxResponses];
+
+export type PostDropboxData = {
+    body: Array<CreateDropboxItemRequest>;
+    path?: never;
+    query?: never;
+    url: '/dropbox';
+};
+
+export type PostDropboxErrors = {
+    /**
+     * Bad Request
+     */
+    400: Array<CreateDropboxItemResult>;
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+};
+
+export type PostDropboxError = PostDropboxErrors[keyof PostDropboxErrors];
+
+export type PostDropboxResponses = {
+    /**
+     * OK
+     */
+    200: Array<CreateDropboxItemResult>;
+    /**
+     * Multi-Status
+     */
+    207: Array<CreateDropboxItemResult>;
+};
+
+export type PostDropboxResponse = PostDropboxResponses[keyof PostDropboxResponses];
 
 export type GetAlbumsByAlbumIdExtrasData = {
     body?: never;

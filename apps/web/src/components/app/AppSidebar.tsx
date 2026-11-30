@@ -10,6 +10,7 @@ import {
 	Disc3Icon,
 	HistoryIcon,
 	HouseIcon,
+	InboxIcon,
 	ListMusicIcon,
 	LogOutIcon,
 	MicVocalIcon,
@@ -72,7 +73,8 @@ const mainNavigation = [
 	{ label: "Albums", icon: Disc3Icon, to: "/albums", hotkey: "2" },
 	{ label: "Parties", icon: UsersRoundIcon, to: "/parties", hotkey: "3" },
 	{ label: "Concerts", icon: MicVocalIcon, to: "/concerts", hotkey: "4" },
-	{ label: "Create", icon: CirclePlusIcon, to: "/create", uploader: true },
+	{ label: "Create", icon: CirclePlusIcon, to: "/create", uploader: false },
+	{ label: "Dropbox", icon: InboxIcon, to: "/dropbox", uploader: true },
 	// A playlist page highlights that playlist in the Playlists group instead.
 	{ label: "Playlists", icon: ListMusicIcon, to: "/playlists", exact: true },
 	{ label: "History", icon: HistoryIcon, to: "/history" },

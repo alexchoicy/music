@@ -7,6 +7,7 @@ Visual specification for shared colors, typography, spacing, components, and res
 - Task-specific design direction from the user takes precedence for the requested scope.
 - Keep shared theme tokens and component variants aligned with this guide. Repeated page-level restyling belongs in a shared variant, not in individual pages.
 - This guide is shared across products. Each product keeps its own product mark, and the media and collection patterns apply only where a product already has those screens; they are not a reason to add them.
+- Accessibility is not an acceptance criterion of this guide. Keep what the shared components already provide, and do not add accessibility audits or requirements unless asked.
 
 ## Breakpoints
 
@@ -19,7 +20,19 @@ Tailwind defaults. "Compact" means below `md`; "wide" means `lg` and up.
 | `lg`    | 1024px    | Full toolbars, wide sizes                          |
 | `xl`    | 1280px    | Wider grids; no new layout modes                   |
 
-UI review covers at least compact (390px) and wide (1280px) widths, plus `md` when a layout changes between them.
+UI review uses four reference widths:
+
+| Screen             | Width  |
+| ------------------ | ------ |
+| Phone              | 390px  |
+| Tablet             | 768px  |
+| Desktop            | 1280px |
+| Fullscreen desktop | 1920px |
+
+Layout rules:
+
+- Adapt to the available width: collapse desktop sidebars into mobile navigation, wrap toolbars, reduce grid columns, and prioritize essential metadata.
+- Keep page content clear of safe areas and persistent bars. Long titles, stacked badges, and expanded controls must grow or wrap without clipping or horizontal page overflow.
 
 ## Visual direction
 
@@ -27,7 +40,6 @@ UI review covers at least compact (390px) and wide (1280px) widths, plus `md` wh
 - Hierarchy comes from content, artwork, typography, and spacing. Use `primary` (the rose) only for primary actions, selected controls, and active playback. The `accent` token is a hover surface, not the brand accent.
 - Prefer open sections and quiet surfaces. Counters, informational sections, empty states, and ordinary media rows have no decorative frames or divider lines.
 - Keep purposeful outlines: inputs, filter chips, outlined buttons and badges, and upload drop zones. Underline tabs keep their active indicator. Only decorative framing is removed.
-- Refine shared components and their variants for consistent color, type, spacing, radii, sizes, and states.
 
 ## Color palette
 
@@ -60,6 +72,7 @@ Aliases:
 - `sidebar-primary-foreground` → `primary-foreground`
 - `sidebar-border` → `border`
 - `sidebar-ring` → `ring`
+- `code` → `card`, `code-foreground` → `foreground`, `code-highlight` → `accent`
 
 ### Status colors
 
@@ -94,13 +107,28 @@ Subtle status badges: status fill at 16% opacity (dark) or 8% opacity (light), w
 
 Always label chart and relationship colors.
 
+### Initials colors
+
+Portraits without an image show initials on one of eight fixed pairs, picked deterministically from the name. The pairs are the same in both themes.
+
+| Token        | Fill      | Text (`on-initials-*`) |
+| ------------ | --------- | ---------------------- |
+| `initials-1` | `#1d5c63` | `#f0c987`              |
+| `initials-2` | `#8a2f3d` | `#f3d9c4`              |
+| `initials-3` | `#2d3a6b` | `#9fc3e8`              |
+| `initials-4` | `#c9772e` | `#2a1d12`              |
+| `initials-5` | `#3a5a3a` | `#d6e29a`              |
+| `initials-6` | `#5b2d6e` | `#f0a6c8`              |
+| `initials-7` | `#222a30` | `#7fd0c8`              |
+| `initials-8` | `#1b2b4a` | `#f2a65a`              |
+
 ## Typography
 
 - Interface text and headings use Geist Variable. Weights: body 400, controls 500, section headings and item titles 600, page headings 700.
 - Numbers (durations, track numbers, counts, playback statistics, dates, file hashes) use the normal sans-serif font. Add `font-variant-numeric: tabular-nums` when numbers need to align in columns.
 - Geist Mono is reserved for code and literal keyboard notation.
 - Important text uses `foreground`; secondary information uses `muted-foreground`. Do not stack extra opacity on muted text; small secondary labels must stay readable.
-- Headings use tight tracking. Tile titles and compact metadata may truncate as long as the full text remains accessible. Large headings wrap.
+- Headings use tight tracking. Tile titles and compact metadata may truncate. Large headings wrap.
 - Apply `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` at the root.
 
 | Role                                      | Size                     | Treatment                                   |
@@ -196,18 +224,21 @@ Use `ds-glow-primary` sparingly: active playback or the current item only. Frost
 
 Stacking order, lowest to highest:
 
-1. Page content
-2. Sticky headers and toolbars
-3. Floating media bar
-4. Overlays: popovers, menus, tooltips, scrim, and dialogs
-5. Toasts
+| Layer                                               | z-index |
+| --------------------------------------------------- | ------- |
+| Page content, and local ordering inside a component | 0 to 20 |
+| Floating media bar                                  | 20      |
+| Sticky headers and toolbars                         | 30      |
+| Overlays: popovers, menus, tooltips, scrim, dialogs | 50      |
+| Toasts                                              | 60      |
 
 Overlays share one layer and stack in the order they open, so a menu opened from a dialog sits above that dialog. Keep the shared components' z-index values. Inside a component, use small local values only to order its own parts.
 
 ## Motion
 
 - Hover and press feedback: 150ms. Enter and exit of menus, popovers, and toasts: 200ms. Larger layout transitions: 300ms maximum.
-- Use ease-out for entering, ease-in for leaving. No bounce or overshoot.
+- Use ease-out for entering, ease-in for leaving. No bounce or overshoot on layout and enter/exit transitions.
+- Toasts are the exception: a repeated success toast gives a small scale pulse and a repeated error toast a short horizontal shake, both about 300ms.
 - Under `prefers-reduced-motion: reduce`, drop hover lift, playback bar animation, and ambient effects; keep opacity fades at most.
 
 ## Components and states
@@ -217,7 +248,8 @@ Overlays share one layer and stack in the order they open, so a menu opened from
 - Reuse the repository's shared controls. In Coss/Base UI projects, refine the local wrappers and their variants rather than restyling call sites. Use semantic HTML for simple layout and domain compositions. Native apps express the same intent through native controls.
 - Keep explicit idle, hover, focus-visible, pressed/selected, disabled, loading, and error states. Loading placeholders follow the shape of their content.
 - Focus ring: 2px `ring`, shown on `:focus-visible` only, with a 2px offset by default. Use an inset ring where an outer ring would be clipped or overlap neighbors, such as rows in lists and scroll areas or full-bleed canvases. Never remove it without an equivalent visible replacement.
-- Icons share the existing icon set, a consistent stroke weight, and the component size variants. Icon-only actions need an accessible name and a short tooltip when the meaning is not obvious.
+- Icons share the existing icon set, a consistent stroke weight, and the component size variants. Icon-only actions get a short tooltip when the meaning is not obvious.
+- Context menus supplement visible actions; they never replace them.
 - The product mark is the existing SVG, rendered in `foreground` on a transparent background. Preserve its shape and proportions; do not add a decorative square behind it.
 
 ### Buttons and transport
@@ -246,11 +278,11 @@ Applies to products that already have media or collection screens.
 
 ### Artwork and tiles
 
-- Square artwork for releases, round portraits for credited entities, 16:9 artwork for video collections. Artwork corners are 12px with restrained elevation.
+- Square artwork for releases, round portraits for credited entities, 16:9 artwork for video collections. Artwork corners are 12px with restrained elevation and a 1px inset edge at 8% `foreground` (the `artwork-edge` utility), so dark covers stay distinct from the canvas.
 - Tiles have a semibold title, a muted attribution line, and optional compact metadata. Titles do not underline on hover.
-- Square tile rows start from a 150px minimum tile width with 16px gaps; wide tiles start from 240px.
-- Release-type badges sit over the artwork. A plain Album needs no badge. Below 140px container width, keep the badge icon and accessible label but hide the visible text.
-- Album and playlist tiles share the play button and active-playback treatment. Reveal artwork actions on hover and keyboard focus, and provide usable touch access.
+- Square tile rows start from a 150px minimum tile width with 16px gaps; wide tiles start from 240px. Compact row grids, such as extras lists, start from 200px.
+- Release-type badges sit over the artwork. A plain Album needs no badge. Below 140px container width, keep the badge icon and hide the text.
+- Album and playlist tiles share the play button and active-playback treatment. Reveal artwork actions on hover and focus, and keep them reachable on touch.
 
 ### Playback
 
@@ -258,16 +290,9 @@ Applies to products that already have media or collection screens.
 - Media rows use spacing and hover treatment, not routine divider lines.
 - Floating media bars sit above scrolling content with a small edge gap, rounded corners, and a surrounding shadow. Reserve bottom scroll space based on the actual bar height so final content and focused controls stay reachable.
 - Keep quality badges concise; detailed codec and playback statistics belong in settings.
-- Preserve the volume button's mute action and hover slider, with keyboard and touch access. Preserve existing mobile transport and device controls when restyling them.
+- Preserve the volume button's mute action and hover slider, and keep both usable on touch. Preserve existing mobile transport and device controls when restyling them.
 
 ### Collections
 
 - Home preview sections show complete tiles in a single row with a View all action.
 - Full collection screens use responsive grids. Loading and pagination behavior are product decisions.
-
-## Responsive behavior and accessibility
-
-- Adapt layouts to the available width: collapse desktop sidebars into accessible mobile navigation, wrap toolbars, reduce grid columns, and prioritize essential metadata.
-- Keep page content clear of safe areas and persistent bars. Long titles, stacked badges, and expanded controls must grow or wrap without clipping or horizontal page overflow.
-- Preserve keyboard navigation, visible focus, accessible names, overlay focus handling, and meaningful HTML or native semantics. Context menus supplement discoverable actions; they never replace them.
-- Signal status and selection with color plus text, icon, or shape. Check contrast for text, outlined controls, and overlays in every theme the product exposes.
