@@ -54,6 +54,7 @@ const mimeToExtension: Record<string, string> = {
 
 const extensionToMime: Record<string, string> = {
 	dsf: "audio/x-dsf",
+	opus: "audio/opus",
 };
 
 export function getExtensionFromMimeType(mimeType: string) {

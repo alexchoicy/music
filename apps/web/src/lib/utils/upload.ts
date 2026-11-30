@@ -96,7 +96,7 @@ export function createTrackAudioRequest(
 	durationInMs: number,
 ): API.TrackAudioRequest {
 	const mimeType =
-		fileData.file.type || getMimeTypeFromFileName(fileData.file.name);
+		getMimeTypeFromFileName(fileData.file.name) || fileData.file.type;
 	const extension =
 		getExtensionFromMimeType(mimeType) ||
 		getExtensionFromFileName(fileData.file.name);
