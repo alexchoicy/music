@@ -66,3 +66,18 @@ The checkpoints were `Qwen/Qwen3-ASR-1.7B`, `Qwen/Qwen3-ForcedAligner-0.6B`, `op
 Each JSONL row identifies a model and recording. To reproduce a pooled MER, select the four recordings marked `included_in_pooled_mer` in the manifest, sum `sub + del + ins` for one pipeline, then divide by the sum of `ref_units`. For timed references, the signed errors give predicted minus reference line start in milliseconds, in the order of evaluated lines. Use `reference_lines` as the denominator when reporting success across all lines. [Pipeline results](lyrics/measurements/pipelines.jsonl) · [Chunking results](lyrics/measurements/chunking.jsonl)
 
 The runtime rows give the sum of measured stage times and PyTorch peak allocated and reserved memory for each recording's experiment matrix. Qwen's cached ASR work is excluded from these stage totals. The chunking rows retain the original recorded hypothesis times. [Runtime measurements](lyrics/measurements/runtime.jsonl)
+
+## Replay the reviewer’s diagnostics
+
+The alignment studies record 27 combinations of audio input and alignment method for each timed reference. Rows marked `oracle` used the published cue times to choose the alignment windows. [Rainbow alignment study](lyrics/measurements/alignment/Rainbow.json) · [誘惑的街 alignment study](lyrics/measurements/alignment/誘惑的街.json)
+
+Run these commands from `research/lyrics` after installing the locked environment. The first two exercise timestamp repair and the loss of untimed words where two chunks overlap. The last feeds ten seconds of digital silence to both Whisper models with each of four language settings. It requires CUDA. To also evaluate the original Mandarin intro, omit `--silence-only` and supply the matching recording in `../../Test/` and its two vocal stems in the pipeline cache.
+
+```bash
+mkdir -p review-results
+uv run --locked python diagnostics/code-probes.py
+uv run --locked python diagnostics/stitch-untimed.py
+uv run --locked python diagnostics/whisper-probes.py --silence-only
+```
+
+The scripts write their observations under `review-results/`. Compare the JSON values with the findings in the [independent review](lyrics/REVIEW.md) and the [Whisper comparison](lyrics/REPORT.md#whisper-comparison-rtx-4070-uncapped).
