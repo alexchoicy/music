@@ -1,0 +1,15 @@
+{"model": "whisper-large-v3", "recording": "1 - 1 AshVeit.flac", "stage_seconds": 202.41, "peak_allocated_gib": 8.983, "peak_reserved_gib": 9.314, "asr_cache_hit": false}
+{"model": "whisper-large-v3", "recording": "1 - 1 寂寞大道.flac", "stage_seconds": 380.53, "peak_allocated_gib": 10.003, "peak_reserved_gib": 12.143, "asr_cache_hit": false}
+{"model": "whisper-large-v3", "recording": "1 - 10 Love and Hate.flac", "stage_seconds": 257.98, "peak_allocated_gib": 9.931, "peak_reserved_gib": 12.143, "asr_cache_hit": false}
+{"model": "whisper-large-v3", "recording": "1 - 4 Rainbow.flac", "stage_seconds": 227.27, "peak_allocated_gib": 9.931, "peak_reserved_gib": 12.143, "asr_cache_hit": false}
+{"model": "whisper-large-v3", "recording": "2 - 1 誘惑的街.flac", "stage_seconds": 372.09, "peak_allocated_gib": 9.931, "peak_reserved_gib": 12.143, "asr_cache_hit": false}
+{"model": "whisper-large-v3-turbo", "recording": "1 - 1 AshVeit.flac", "stage_seconds": 83.78, "peak_allocated_gib": 7.615, "peak_reserved_gib": 7.836, "asr_cache_hit": false}
+{"model": "whisper-large-v3-turbo", "recording": "1 - 1 寂寞大道.flac", "stage_seconds": 159.63, "peak_allocated_gib": 9.214, "peak_reserved_gib": 11.064, "asr_cache_hit": false}
+{"model": "whisper-large-v3-turbo", "recording": "1 - 10 Love and Hate.flac", "stage_seconds": 144.6, "peak_allocated_gib": 8.855, "peak_reserved_gib": 11.064, "asr_cache_hit": false}
+{"model": "whisper-large-v3-turbo", "recording": "1 - 4 Rainbow.flac", "stage_seconds": 88.5, "peak_allocated_gib": 8.037, "peak_reserved_gib": 11.064, "asr_cache_hit": false}
+{"model": "whisper-large-v3-turbo", "recording": "2 - 1 誘惑的街.flac", "stage_seconds": 95.67, "peak_allocated_gib": 7.878, "peak_reserved_gib": 11.064, "asr_cache_hit": false}
+{"model": "qwen", "recording": "1 - 1 AshVeit.flac", "stage_seconds": 45.92, "peak_allocated_gib": 6.108, "peak_reserved_gib": 6.186, "asr_cache_hit": true}
+{"model": "qwen", "recording": "1 - 1 寂寞大道.flac", "stage_seconds": 30.64, "peak_allocated_gib": 6.131, "peak_reserved_gib": 6.418, "asr_cache_hit": true}
+{"model": "qwen", "recording": "1 - 10 Love and Hate.flac", "stage_seconds": 38.1, "peak_allocated_gib": 6.146, "peak_reserved_gib": 6.418, "asr_cache_hit": true}
+{"model": "qwen", "recording": "1 - 4 Rainbow.flac", "stage_seconds": 36.69, "peak_allocated_gib": 6.307, "peak_reserved_gib": 6.727, "asr_cache_hit": true}
+{"model": "qwen", "recording": "2 - 1 誘惑的街.flac", "stage_seconds": 22.82, "peak_allocated_gib": 6.344, "peak_reserved_gib": 7.051, "asr_cache_hit": true}

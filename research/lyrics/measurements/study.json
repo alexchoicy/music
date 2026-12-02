@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-08",
+  "environment": {
+    "python": "3.12.15 (main, Oct  3 2026, 01:03:07) [Clang 22.1.3 ]",
+    "platform": "Linux-7.2.5-3-omarchy-x86_64-with-glibc2.44",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "total_gib": 15.59100341796875,
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "versions": {
+      "qwen-asr": "0.0.6",
+      "transformers": "4.57.6",
+      "audio-separator": "0.47.0",
+      "rapidfuzz": "3.14.6",
+      "pykakasi": "2.3.0",
+      "opencc": "1.4.2"
+    },
+    "cap": null
+  },
+  "recordings": [
+    {
+      "recording": "1 - 1 AshVeit.flac",
+      "audio_sha1_prefix": "dc94101feff2d554",
+      "duration_seconds": 184.56,
+      "tags": {
+        "ARTIST": "ELFENSJóN",
+        "TITLE": "AshVeit",
+        "ALBUM": "HEXMAGIA"
+      },
+      "reference_file": "1 - 1 AshVeit.txt",
+      "reference_sha256": "2dff7a5ebe2127363bc0b685bd85a6a35f498f84da24e1d16471726cd01ae22d",
+      "reference_url": "https://utaten.com/lyric/sz26031828/",
+      "included_in_pooled_mer": true
+    },
+    {
+      "recording": "1 - 1 寂寞大道.flac",
+      "audio_sha1_prefix": "a26e5345b97b2aef",
+      "duration_seconds": 210.733333,
+      "tags": {
+        "title": "寂寞大道",
+        "ARTIST": "陳輝陽 x 女聲合唱",
+        "ALBUM": "人來人往"
+      },
+      "reference_file": "1 - 1 寂寞大道.txt",
+      "reference_sha256": "cc9a807f60762ad7d7a466f478a762cdd7100a02e9f74a49934b57f366e25f5d",
+      "reference_url": "https://lrclib.net/api/get/15712412",
+      "included_in_pooled_mer": false
+    },
+    {
+      "recording": "1 - 10 Love and Hate.flac",
+      "audio_sha1_prefix": "ac4641888dab7e1a",
+      "duration_seconds": 194.666667,
+      "tags": {
+        "TITLE": "Love and Hate",
+        "ARTIST": "七海うらら",
+        "ALBUM": "Kiss and Cry"
+      },
+      "reference_file": "1 - 10 Love and Hate.txt",
+      "reference_sha256": "e193bb1c521101c356fe070c674b108b30fb868a4e298a7315b37305e786c7db",
+      "reference_url": "https://utaten.com/lyric/mi24013040/",
+      "included_in_pooled_mer": true
+    },
+    {
+      "recording": "1 - 4 Rainbow.flac",
+      "audio_sha1_prefix": "722a155ef608fef6",
+      "duration_seconds": 232.444898,
+      "tags": {
+        "ALBUM": "RAINBOW",
+        "ARTIST": "GFriend",
+        "TITLE": "Rainbow"
+      },
+      "reference_file": "1 - 4 Rainbow.lrc",
+      "reference_sha256": "c5e05b9fb81baada7a67032a649eedf9b442d28394dcc4444276429c49e8dd2a",
+      "reference_url": "https://lrclib.net/api/get/2271648",
+      "included_in_pooled_mer": true
+    },
+    {
+      "recording": "2 - 1 誘惑的街.flac",
+      "audio_sha1_prefix": "24da3c4dd95b3748",
+      "duration_seconds": 318.186667,
+      "tags": {
+        "TITLE": "誘惑的街",
+        "ARTIST": "張敬軒",
+        "ALBUM": "The Brightest Darkness (SACD)"
+      },
+      "reference_file": "2 - 1 誘惑的街.lrc",
+      "reference_sha256": "28aa8251863dc8982fec916215996a35b42957aa18c5160616ea1009ae24a6ae",
+      "reference_url": "https://lrclib.net/api/get/16387252",
+      "included_in_pooled_mer": true
+    }
+  ],
+  "comparison_file_sha256": "8b81ff2e2f443365557a4b84af56badd761480fb697d1b1ae357cf1c1674858e",
+  "cold_separation": {
+    "recording": "1 - 4 Rainbow.flac",
+    "seconds": {
+      "melband": 54.65,
+      "bsroformer": 114.02
+    }
+  }
+}

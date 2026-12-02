@@ -34,3 +34,33 @@ On *Rainbow*, half the lines landed within 0.28 seconds of their cue, yet nine m
 These results support a first draft for line-by-line display. The reference cues came from LRCLIB. Word boundaries have no listening-based validation, and the review found incorrect warning flags and some repaired token ends past the end of the recording. A karaoke-quality claim would need word onsets checked against the vocals. [Rainbow reference](https://lrclib.net/api/get/2271648) · [誘惑的街 reference](https://lrclib.net/api/get/16387252)
 
 The model experiments and independent review are in [Build Multilingual Lyrics Transcription Pipeline](t3-thread://v2/d541c28d-7f1f-4311-9d7a-639ae5d34b90/b1ab3b57-dd28-406f-9b21-7a8a3573a78c). The recording checks and timing discussion are in [Monitor Thread and Subagent](t3-thread://v2/d541c28d-7f1f-4311-9d7a-639ae5d34b90/48369a7d-c106-4f51-8604-f109a6bf7cd9).
+
+## Run the archived pipeline
+
+From the repository root, use Python 3.12, uv, FFmpeg and a CUDA-capable GPU for transcription. The example uses an original lyric line and illustrative timings generated with the pipeline's output writer. Its JSON includes a repaired word time. Scoring it against its own LRC checks the file formats. [Sample LRC](lyrics/examples/paper-moon.lrc) · [Diagnostic JSON](lyrics/examples/paper-moon.json)
+
+```bash
+cd research/lyrics
+uv sync --locked
+uv run --locked pytest -q
+uv run --locked lyrics eval examples/paper-moon.json examples/paper-moon.lrc
+```
+
+To repeat the uncapped, fp16 comparison, put the five matching recordings in the repository's local `Test/` folder and the identified reference files in `research/lyrics/refs/`. Run the following from `research/lyrics`. The original run reused stems for every model and cached Qwen hypotheses. A fresh cache changes runtime. Weight revisions were not pinned. The recording manifest gives the filenames, reference URLs, checksums and exact software versions. [Recording manifest](lyrics/measurements/study.json)
+
+```bash
+for model in whisper-large-v3 whisper-large-v3-turbo qwen
+do
+  uv run --locked lyrics experiment --test-dir ../../Test --refs refs \
+    --vram-gb 0 --no-llm --asr "$model" \
+    --cache-dir review-results/whisper-addendum/cache -o "results-$model"
+done
+```
+
+The checkpoints were `Qwen/Qwen3-ASR-1.7B`, `Qwen/Qwen3-ForcedAligner-0.6B`, `openai/whisper-large-v3`, `openai/whisper-large-v3-turbo`, `vocals_mel_band_roformer.ckpt` and `model_bs_roformer_ep_317_sdr_12.9755.ckpt`. The archived code defaults optional Ollama calls to localhost. Use `--ollama-url` for a different host.
+
+## Read the measurements
+
+Each JSONL row identifies a model and recording. To reproduce a pooled MER, select the four recordings marked `included_in_pooled_mer` in the manifest, sum `sub + del + ins` for one pipeline, then divide by the sum of `ref_units`. For timed references, the signed errors give predicted minus reference line start in milliseconds, in the order of evaluated lines. Use `reference_lines` as the denominator when reporting success across all lines. [Pipeline results](lyrics/measurements/pipelines.jsonl) · [Chunking results](lyrics/measurements/chunking.jsonl)
+
+The runtime rows give the sum of measured stage times and PyTorch peak allocated and reserved memory for each recording's experiment matrix. Qwen's cached ASR work is excluded from these stage totals. The chunking rows retain the original recorded hypothesis times. [Runtime measurements](lyrics/measurements/runtime.jsonl)

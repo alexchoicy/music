@@ -1,0 +1,8 @@
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+refs/
+/results*/
+/review-results/
