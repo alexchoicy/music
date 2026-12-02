@@ -33,6 +33,8 @@ On *Rainbow*, half the lines landed within 0.28 seconds of their cue, yet nine m
 
 These results support a first draft for line-by-line display. The reference cues came from LRCLIB. Word boundaries have no listening-based validation, and the review found incorrect warning flags and some repaired token ends past the end of the recording. A karaoke-quality claim would need word onsets checked against the vocals. [Rainbow reference](https://lrclib.net/api/get/2271648) · [誘惑的街 reference](https://lrclib.net/api/get/16387252)
 
+The original report includes the Whisper comparison. The independent review documents the reference selection and timing issues. Some links in the original report point to raw experiment files held in the old worktree. [Original report](lyrics/REPORT.md) · [Independent review](lyrics/REVIEW.md) · [Archived measurements](#read-the-measurements)
+
 The model experiments and independent review are in [Build Multilingual Lyrics Transcription Pipeline](t3-thread://v2/d541c28d-7f1f-4311-9d7a-639ae5d34b90/b1ab3b57-dd28-406f-9b21-7a8a3573a78c). The recording checks and timing discussion are in [Monitor Thread and Subagent](t3-thread://v2/d541c28d-7f1f-4311-9d7a-639ae5d34b90/48369a7d-c106-4f51-8604-f109a6bf7cd9).
 
 ## Run the archived pipeline
