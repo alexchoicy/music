@@ -44,6 +44,14 @@ public class ListeningHistoryController(IListeningHistoryService listeningHistor
         return NoContent();
     }
 
+    [HttpPost("resume/{deviceId:guid}/resumed")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<IActionResult> MarkResumed(Guid deviceId, CancellationToken cancellationToken)
+    {
+        await listeningHistoryService.MarkResumedAsync(deviceId, UserId, cancellationToken);
+        return Ok();
+    }
+
     [HttpGet("counts")]
     [ProducesResponseType(typeof(ListeningHistoryCounts), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCounts(CancellationToken cancellationToken) =>

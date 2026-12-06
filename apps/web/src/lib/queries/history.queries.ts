@@ -49,4 +49,6 @@ export const historyActions = {
 		writeHistory("/history", "POST", request),
 	remove: (entryId: ListeningHistoryEntry["entryId"]) =>
 		writeHistory(`/history/${entryId}`, "DELETE"),
+	markResumed: (deviceId: string) =>
+		writeHistory(`/history/resume/${deviceId}/resumed`, "POST"),
 };

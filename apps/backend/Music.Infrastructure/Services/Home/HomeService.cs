@@ -27,7 +27,11 @@ public class HomeService(
         var resumePoints = (
             await dbContext
                 .PlaybackResumePoints.AsNoTracking()
-                .Where(point => point.UserId == userId && point.UpdatedAt >= resumePointCutoff)
+                .Where(point =>
+                    point.UserId == userId
+                    && !point.IsResumed
+                    && point.UpdatedAt >= resumePointCutoff
+                )
                 .OrderByDescending(point => point.UpdatedAt)
                 .Take(SectionLimit)
                 .Select(point => new

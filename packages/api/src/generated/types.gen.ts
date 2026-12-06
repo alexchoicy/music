@@ -2292,6 +2292,22 @@ export type DeleteHistoryByIdResponses = {
 
 export type DeleteHistoryByIdResponse = DeleteHistoryByIdResponses[keyof DeleteHistoryByIdResponses];
 
+export type PostHistoryResumeByDeviceIdResumedData = {
+    body?: never;
+    path: {
+        deviceId: string;
+    };
+    query?: never;
+    url: '/history/resume/{deviceId}/resumed';
+};
+
+export type PostHistoryResumeByDeviceIdResumedResponses = {
+    /**
+     * OK
+     */
+    200: unknown;
+};
+
 export type GetHistoryCountsData = {
     body?: never;
     path?: never;

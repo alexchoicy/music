@@ -3,6 +3,7 @@ package com.alexchoicy.music.api
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 import java.time.Instant
 
 data class LibraryStats(
@@ -44,6 +45,9 @@ class HomeApi(
                 home.await().toResponse(stats.await())
             }
         }
+
+    suspend fun markResumed(deviceId: String): ApiOutcome<Unit> =
+        apiOutcome { client.post("/history/resume/$deviceId/resumed", JsonObject(emptyMap())) }
 }
 
 @Serializable

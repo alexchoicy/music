@@ -128,7 +128,7 @@ fun HomeScreen(
                 }
             }
             when {
-                feed != null -> homeContent(feed, viewModel.continueListening, onOpenTab, onOpenAlbum, onOpenParty)
+                feed != null -> homeContent(feed, viewModel.continueListening, viewModel::markResumed, onOpenTab, onOpenAlbum, onOpenParty)
                 viewModel.failed -> item { LoadError(onRetry = viewModel::refresh) }
                 else -> item { HomePlaceholder() }
             }
@@ -146,6 +146,7 @@ fun HomeScreen(
 private fun LazyListScope.homeContent(
     feed: HomeFeed,
     continueListening: List<ContinueListeningItem>,
+    onResumed: (ContinueListeningItem) -> Unit,
     onOpenTab: (MainTab) -> Unit,
     onOpenAlbum: (Long) -> Unit,
     onOpenParty: (Long) -> Unit,
@@ -162,6 +163,7 @@ private fun LazyListScope.homeContent(
                             it,
                             onClick = {
                                 player.playAlbum(it.album.id, startTrackId = it.trackId, positionMs = it.positionMs)
+                                onResumed(it)
                             },
                         )
                     }

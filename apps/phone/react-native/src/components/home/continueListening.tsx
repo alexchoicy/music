@@ -7,6 +7,7 @@ import { Artwork } from "@/components/ui/artwork";
 import { SectionHeader } from "@/components/ui/header";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/iconButton";
+import { api } from "@/lib/api";
 import { formatTimeAgo, formatTrackDuration } from "@/lib/format";
 import { getCover, joinNames } from "@/lib/music";
 import { getActiveSession, movePlaybackHere } from "@/lib/playbackDevices";
@@ -113,6 +114,11 @@ function ContinueCard({ item }: { item: ContinueListeningItem }) {
 				return;
 			}
 			playTracks(tracks, index, { position: positionMs / 1000 });
+			void api(`/history/resume/${item.deviceId}/resumed`, {
+				method: "POST",
+			})
+				.then(() => queryClient.invalidateQueries({ queryKey: ["home"] }))
+				.catch(() => undefined);
 		} catch {
 			showToast("Couldn't resume. Check your connection and try again.");
 		} finally {

@@ -8,5 +8,6 @@ public class PlaybackResumePoint
     public int AlbumTrackId { get; set; }
     public AlbumTrack? AlbumTrack { get; set; }
     public long PositionMs { get; set; }
+    public bool IsResumed { get; set; }
     public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
 }

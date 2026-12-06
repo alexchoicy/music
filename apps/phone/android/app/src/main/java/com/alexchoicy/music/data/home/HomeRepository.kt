@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
 
 data class HomeData(
     val feed: HomeFeed,
@@ -65,6 +66,11 @@ class HomeRepository(
                 }
             }
         }
+
+    suspend fun markResumed(deviceId: String) {
+        if (api.markResumed(deviceId) !is ApiOutcome.Loaded) return
+        continueListening.update { live -> live?.copy(items = live.items.filterNot { it.deviceId == deviceId }) }
+    }
 
     suspend fun refresh(): RefreshResult {
         val serverUrl = session.serverUrl

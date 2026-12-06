@@ -52,6 +52,10 @@ class HomeViewModel(
         }
     }
 
+    fun markResumed(item: ContinueListeningItem) {
+        viewModelScope.launch { repository.markResumed(item.deviceId) }
+    }
+
     fun refresh() {
         if (loading) return
         loading = true

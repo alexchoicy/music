@@ -128,6 +128,7 @@ public sealed class ListeningHistoryService(
                             .SetProperty(point => point.DeviceName, request.DeviceName)
                             .SetProperty(point => point.AlbumTrackId, albumTrackId)
                             .SetProperty(point => point.PositionMs, positionMs)
+                            .SetProperty(point => point.IsResumed, false)
                             .SetProperty(point => point.UpdatedAt, observedAt),
                     cancellationToken
                 );
@@ -162,6 +163,20 @@ public sealed class ListeningHistoryService(
             await UpdateAsync();
         }
     }
+
+    public Task MarkResumedAsync(
+        Guid deviceId,
+        string userId,
+        CancellationToken cancellationToken = default
+    ) =>
+        dbContext
+            .PlaybackResumePoints.Where(point =>
+                point.UserId == userId && point.DeviceId == deviceId
+            )
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(point => point.IsResumed, true),
+                cancellationToken
+            );
 
     public Task ClearResumePointAsync(
         Guid deviceId,

@@ -14,6 +14,7 @@ import { toastManager } from "#/components/base/toast";
 import { useTitleLang } from "#/hooks/use-title-lang";
 import { getActiveSession, movePlaybackHere } from "#/lib/playbackDevices";
 import { albumQueries } from "#/lib/queries/album.queries";
+import { historyActions } from "#/lib/queries/history.queries";
 import type { ContinueListeningItem } from "#/lib/queries/home.queries";
 import { getAlbumCoverUrl } from "#/lib/utils/album";
 import { formatRelativeTime } from "#/lib/utils/date";
@@ -118,6 +119,10 @@ function ContinueListeningRow({ item }: { item: ContinueListeningItem }) {
 				throw new Error("This track has no playable audio.");
 			}
 			playAlbum(tracks, String(item.trackId), positionMs);
+			void historyActions
+				.markResumed(item.deviceId)
+				.then(() => queryClient.invalidateQueries({ queryKey: ["home"] }))
+				.catch(() => undefined);
 		} catch (error) {
 			toastManager.add({
 				title: "Could not resume playback",
@@ -131,7 +136,7 @@ function ContinueListeningRow({ item }: { item: ContinueListeningItem }) {
 
 	return (
 		<li className="min-w-0">
-			<div className="flex items-center gap-4 rounded-lg p-3 transition-colors duration-150 hover:bg-accent motion-reduce:transition-none">
+			<div className="flex items-center gap-4 p-3">
 				<Link
 					aria-label={`Open ${album.title}`}
 					className="artwork-edge relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted shadow-card outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

@@ -26,6 +26,11 @@ public interface IListeningHistoryService
         string userId,
         CancellationToken cancellationToken = default
     );
+    Task MarkResumedAsync(
+        Guid deviceId,
+        string userId,
+        CancellationToken cancellationToken = default
+    );
     Task ClearResumePointAsync(
         Guid deviceId,
         string userId,

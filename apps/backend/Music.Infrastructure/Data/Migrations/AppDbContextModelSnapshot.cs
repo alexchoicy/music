@@ -1335,6 +1335,9 @@ namespace Music.Infrastructure.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)");
 
+                    b.Property<bool>("IsResumed")
+                        .HasColumnType("boolean");
+
                     b.Property<long>("PositionMs")
                         .HasColumnType("bigint");
 
