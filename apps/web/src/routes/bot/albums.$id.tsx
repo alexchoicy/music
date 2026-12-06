@@ -92,7 +92,7 @@ export const Route = createFileRoute("/bot/albums/$id")({
 				{
 					id: "discord:component-embed",
 					type: "application/json",
-					children: JSON.stringify(embed).replace(/</g, "\\u003c"),
+					children: embed,
 				},
 			],
 		};

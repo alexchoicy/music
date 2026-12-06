@@ -26,8 +26,12 @@ export const PREVIEW_ACCENT_COLOR = "#d8aa65";
 
 // Discord shows roughly 350 characters of og:description.
 const DESCRIPTION_LIMIT = 350;
-const ALBUM_TRACK_LIMIT = 10;
-const TRACK_CONTEXT = 2;
+const ALBUM_TRACK_LIMIT = 12;
+// Discord drops component embeds whose JSON exceeds 3,000 bytes.
+const EMBED_BYTE_LIMIT = 3000;
+const HEADING_LIMIT = 100;
+const CREDITS_LIMIT = 150;
+const TRACK_TITLE_LIMIT = 80;
 
 export type AlbumPreview = {
 	type: "music.album" | "music.song";
@@ -37,7 +41,7 @@ export type AlbumPreview = {
 	image: string | null;
 	imageAlt: string;
 	durationInSeconds: number | null;
-	embed: { component: Container };
+	embed: string;
 };
 
 export function createAlbumPreview(
@@ -76,29 +80,38 @@ function createAlbumOnlyPreview(
 		formatDurationInHoursAndMinutes(totalDuration),
 	]);
 
-	const heading = joinLines([
-		`-# ALBUM · ${stats}`,
-		`## [${escapeMarkdown(album.title)}](${albumUrl})`,
-		formatCreditsMarkdown(album.credits, "Credits"),
-	]);
+	const embed = fitEmbed(
+		Math.min(tracks.length, ALBUM_TRACK_LIMIT),
+		(count) => {
+			const shownTracks = tracks.slice(0, count);
+			const remaining = tracks.length - count;
+			const lines: string[] = [];
 
-	const shownTracks = tracks.slice(0, ALBUM_TRACK_LIMIT);
-	const remaining = tracks.length - shownTracks.length;
-	const trackListLines: string[] = [];
+			for (const [index, { disc, track }] of shownTracks.entries()) {
+				if (isMultiDisc && disc !== shownTracks[index - 1]?.disc) {
+					lines.push(`-# Disc ${disc.discNumber}`);
+				}
 
-	for (const [index, { disc, track }] of shownTracks.entries()) {
-		if (isMultiDisc && disc !== shownTracks[index - 1]?.disc) {
-			trackListLines.push(`-# DISC ${disc.discNumber}`);
-		}
+				lines.push(formatTrackLine(disc, track));
+			}
 
-		trackListLines.push(formatTrackLine(disc, track, albumUrl, false));
-	}
+			if (count > 0 && remaining > 0) {
+				lines.push(
+					`-# +${remaining} more ${remaining === 1 ? "track" : "tracks"}`,
+				);
+			}
 
-	if (remaining > 0) {
-		trackListLines.push(
-			`-# +${remaining} more ${remaining === 1 ? "track" : "tracks"} · [Full tracklist](${albumUrl})`,
-		);
-	}
+			return createEmbed({
+				title: album.title,
+				credits: album.credits,
+				meta: `Album · ${stats}`,
+				image,
+				imageAlt,
+				body: joinLines(lines),
+				buttons: [{ label: "Open album", url: albumUrl }],
+			});
+		},
+	);
 
 	const ogHeader = joinLines([
 		`Album · ${stats}`,
@@ -120,13 +133,7 @@ function createAlbumOnlyPreview(
 		image,
 		imageAlt,
 		durationInSeconds: toSeconds(totalDuration),
-		embed: createEmbed({
-			heading,
-			image,
-			imageAlt,
-			body: joinLines(trackListLines),
-			buttons: [{ label: "Open album", url: albumUrl }],
-		}),
+		embed,
 	};
 }
 
@@ -146,30 +153,6 @@ function createTrackPreview(
 		`Track ${track.trackNumber}`,
 	]);
 
-	const details = joinParts([
-		formatTrackDuration(track),
-		formatCredits(album.credits.map(escapeMarkdown), "Album credits"),
-	]);
-	const heading = joinLines([
-		`-# TRACK · ${position}`,
-		`## [${escapeMarkdown(track.title)}](${trackUrl})`,
-		`from **[${escapeMarkdown(album.title)}](${albumUrl})**`,
-		details ? `-# ${details}` : null,
-	]);
-
-	// Show the selected track with its neighbours on the same disc.
-	const index = disc.tracks.indexOf(track);
-	const contextTracks = disc.tracks.slice(
-		Math.max(0, index - TRACK_CONTEXT),
-		index + TRACK_CONTEXT + 1,
-	);
-	const body = joinLines([
-		isMultiDisc ? `-# DISC ${disc.discNumber}` : "-# TRACKLIST",
-		...contextTracks.map((item) =>
-			formatTrackLine(disc, item, albumUrl, item === track),
-		),
-	]);
-
 	const ogDescription = joinLines([
 		joinParts(["Track", position, formatTrackDuration(track)]),
 		`From ${album.title}`,
@@ -184,46 +167,69 @@ function createTrackPreview(
 		image,
 		imageAlt,
 		durationInSeconds: toSeconds(duration > 0 ? duration : null),
-		embed: createEmbed({
-			heading,
-			image,
-			imageAlt,
-			body,
-			buttons: [
-				{ label: "Open track", url: trackUrl },
-				{ label: "View album", url: albumUrl },
-			],
-		}),
+		embed: serializeEmbed(
+			createEmbed({
+				title: track.title,
+				credits: album.credits,
+				meta: joinParts([
+					escapeMarkdown(truncate(album.title, HEADING_LIMIT)),
+					position,
+					formatTrackDuration(track),
+				]),
+				image,
+				imageAlt,
+				body: "",
+				buttons: [
+					{ label: "Open track", url: trackUrl },
+					{ label: "View album", url: albumUrl },
+				],
+			}),
+		),
 	};
 }
 
 function createEmbed({
-	heading,
+	title,
+	credits,
+	meta,
 	image,
 	imageAlt,
 	body,
 	buttons,
 }: {
-	heading: string;
+	title: string;
+	credits: string[];
+	meta: string;
 	image: string | null;
 	imageAlt: string;
 	body: string;
 	buttons: { label: string; url: string }[];
-}) {
-	const headingText: TextDisplay = { type: 10, content: heading };
-	const components: Container["components"] = [
-		image
-			? {
+}): Container {
+	const heading: TextDisplay[] = [
+		{
+			type: 10,
+			content: joinLines([
+				`## ${escapeMarkdown(truncate(title, HEADING_LIMIT))}`,
+				credits.length > 0
+					? `**${escapeMarkdown(truncate(credits.join(", "), CREDITS_LIMIT))}**`
+					: null,
+			]),
+		},
+		{ type: 10, content: `-# ${meta}` },
+	];
+	const components: Container["components"] = image
+		? [
+				{
 					type: 9,
-					components: [headingText],
+					components: heading,
 					accessory: {
 						type: 11,
 						media: { url: image },
 						description: imageAlt,
 					},
-				}
-			: headingText,
-	];
+				},
+			]
+		: [...heading];
 
 	if (body) {
 		components.push(
@@ -238,33 +244,41 @@ function createEmbed({
 	});
 
 	return {
-		component: {
-			type: 17,
-			accent_color: Number.parseInt(PREVIEW_ACCENT_COLOR.slice(1), 16),
-			components,
-		} satisfies Container,
+		type: 17,
+		accent_color: Number.parseInt(PREVIEW_ACCENT_COLOR.slice(1), 16),
+		components,
 	};
 }
 
-function formatTrackLine(
-	disc: AlbumSummaryDisc,
-	track: AlbumSummaryTrack,
-	albumUrl: string,
-	selected: boolean,
-) {
+function serializeEmbed(component: Container) {
+	return JSON.stringify({ component }).replace(/</g, "\\u003c");
+}
+
+function fitEmbed(maxCount: number, build: (count: number) => Container) {
+	const encoder = new TextEncoder();
+
+	for (let count = maxCount; count > 0; count--) {
+		const embed = serializeEmbed(build(count));
+
+		if (encoder.encode(embed).length <= EMBED_BYTE_LIMIT) {
+			return embed;
+		}
+	}
+
+	return serializeEmbed(build(0));
+}
+
+function formatTrackLine(disc: AlbumSummaryDisc, track: AlbumSummaryTrack) {
 	const width = Math.max(
 		2,
 		...disc.tracks.map((item) => String(item.trackNumber).length),
 	);
 	const number = String(track.trackNumber).padStart(width, "0");
-	const title = `[${escapeMarkdown(track.title)}](${getTrackUrl(albumUrl, track)})`;
-	const duration = formatTrackDuration(track);
-	const line = joinParts([
-		`\`${number}\` ${selected ? `**${title}**` : title}`,
-		duration ? `\`${duration}\`` : null,
-	]);
 
-	return selected ? `▸ ${line}` : line;
+	return joinParts([
+		`\`${number}\` ${escapeMarkdown(truncate(track.title, TRACK_TITLE_LIMIT))}`,
+		formatTrackDuration(track),
+	]);
 }
 
 function fitTrackList(header: string, trackLines: string[]) {
@@ -299,12 +313,6 @@ function getTrackUrl(albumUrl: string, track: AlbumSummaryTrack) {
 
 function formatCredits(credits: string[], label: string) {
 	return credits.length > 0 ? `${label}: ${credits.join(", ")}` : null;
-}
-
-function formatCreditsMarkdown(credits: string[], label: string) {
-	return credits.length > 0
-		? `${label}: ${credits.map((name) => `**${escapeMarkdown(name)}**`).join(", ")}`
-		: null;
 }
 
 function formatTrackDuration(track: AlbumSummaryTrack) {
