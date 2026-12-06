@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import {
-	CopyIcon,
 	ListEndIcon,
 	ListMusicIcon,
 	PencilIcon,
@@ -9,7 +8,6 @@ import {
 } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 
-import { copyText } from "#/components/app/copyText";
 import {
 	ContextMenu,
 	ContextMenuItem,
@@ -42,11 +40,6 @@ export function PlaylistContextMenu({
 			<ContextMenu>
 				<ContextMenuTrigger render={render}>{children}</ContextMenuTrigger>
 				<ContextMenuPopup className="w-52">
-					<ContextMenuItem onClick={() => void copyText(playlist.name)}>
-						<CopyIcon aria-hidden="true" />
-						Copy name
-					</ContextMenuItem>
-					<ContextMenuSeparator />
 					<ContextMenuItem
 						disabled={isEmpty}
 						onClick={() => void playPlaylist(playlist)}

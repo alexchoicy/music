@@ -185,7 +185,7 @@ Use a 4px rhythm with 8px, 12px, 16px, 24px, and 32px steps, through the framewo
 | Tile and grid gap          | 16px  |
 | Space between sections     | 32px  |
 | Card inset                 | 16px  |
-| Expanded desktop sidebar   | 256px |
+| Expanded desktop sidebar   | 224px |
 | Baseline desktop media bar | 80px  |
 
 - Use the shared control size variants for control heights. These values are the common scale, not a mandate to rewrite every component's existing responsive sizing.

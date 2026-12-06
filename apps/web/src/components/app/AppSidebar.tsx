@@ -49,6 +49,11 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "#/components/base/sidebar";
+import {
+	Tooltip,
+	TooltipPopup,
+	TooltipTrigger,
+} from "#/components/base/tooltip";
 import { PlaylistContextMenu } from "#/components/playlist/PlaylistContextMenu";
 import { useUserInfo } from "#/context/UserInfoContext";
 import { ROLE } from "#/enums/userEnums";
@@ -178,28 +183,42 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 							<SidebarMenu>
 								{playlists.map((playlist) => (
 									<SidebarMenuItem key={playlist.playlistId}>
-										<PlaylistContextMenu
-											playlist={playlist}
-											render={
-												<SidebarMenuButton
-													onClick={closeMobileSidebar}
-													render={
-														<Link
-															activeOptions={{ exact: true }}
-															activeProps={{
-																"aria-current": "page",
-																"data-active": "true",
-															}}
-															params={{ id: String(playlist.playlistId) }}
-															to="/playlists/$id"
-														/>
-													}
-													size="sm"
-												/>
-											}
-										>
-											<span>{playlist.name}</span>
-										</PlaylistContextMenu>
+										<Tooltip>
+											<PlaylistContextMenu
+												playlist={playlist}
+												render={
+													<TooltipTrigger
+														render={
+															<SidebarMenuButton
+																onClick={closeMobileSidebar}
+																render={
+																	<Link
+																		activeOptions={{ exact: true }}
+																		activeProps={{
+																			"aria-current": "page",
+																			"data-active": "true",
+																		}}
+																		params={{
+																			id: String(playlist.playlistId),
+																		}}
+																		to="/playlists/$id"
+																	/>
+																}
+																size="sm"
+															/>
+														}
+													/>
+												}
+											>
+												<span>{playlist.name}</span>
+											</PlaylistContextMenu>
+											<TooltipPopup
+												align="start"
+												className="max-w-xs wrap-anywhere"
+											>
+												{playlist.name}
+											</TooltipPopup>
+										</Tooltip>
 									</SidebarMenuItem>
 								))}
 							</SidebarMenu>
