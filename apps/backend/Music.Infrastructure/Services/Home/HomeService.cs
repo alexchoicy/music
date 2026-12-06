@@ -15,7 +15,7 @@ public class HomeService(
     IConcertService concertService
 ) : IHomeService
 {
-    private const int SectionLimit = 10;
+    private const int SectionLimit = 20;
     private static readonly TimeSpan ResumePointLifetime = TimeSpan.FromDays(7);
 
     public async Task<HomeFeed> GetFeedAsync(
@@ -78,6 +78,7 @@ public class HomeService(
             new PartyListRequest
             {
                 ExcludeNoAlbums = true,
+                ExcludeNoImage = true,
                 Sort = ListSortOption.CreatedAtDesc,
                 Limit = SectionLimit,
             },

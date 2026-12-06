@@ -20,6 +20,7 @@ public sealed class PartyListRequest
     public PartyKind? Kind { get; init; }
     public PartyGender? Gender { get; init; }
     public bool ExcludeNoAlbums { get; init; } = false;
+    public bool ExcludeNoImage { get; init; } = false;
     public ListSortOption Sort { get; init; } = ListSortOption.TitleAsc;
     public int Limit { get; init; } = 0;
 }

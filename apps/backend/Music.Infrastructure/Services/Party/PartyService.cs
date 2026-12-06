@@ -378,6 +378,17 @@ public class PartyService(
             query = query.Where(p => p.AlbumCredits.Any());
         }
 
+        if (request.ExcludeNoImage)
+        {
+            query = query.Where(p =>
+                p.Images.Any(image =>
+                    image.ImageRole == ImageRole.Avatar
+                    && image.IsPrimary
+                    && image.File!.FileObjects.Any()
+                )
+            );
+        }
+
         if (hasSearch)
         {
             query = query.Where(party =>

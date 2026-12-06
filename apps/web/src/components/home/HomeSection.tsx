@@ -48,6 +48,16 @@ const ROW_ITEM_CLASS = {
 		"@max-[1312px]:hidden",
 		"@max-[1478px]:hidden",
 		"@max-[1644px]:hidden",
+		"@max-[1810px]:hidden",
+		"@max-[1976px]:hidden",
+		"@max-[2142px]:hidden",
+		"@max-[2308px]:hidden",
+		"@max-[2474px]:hidden",
+		"@max-[2640px]:hidden",
+		"@max-[2806px]:hidden",
+		"@max-[2972px]:hidden",
+		"@max-[3138px]:hidden",
+		"@max-[3304px]:hidden",
 	],
 	wide: [
 		"",
@@ -60,6 +70,11 @@ const ROW_ITEM_CLASS = {
 		"@max-[2032px]:hidden",
 		"@max-[2288px]:hidden",
 		"@max-[2544px]:hidden",
+		"@max-[2800px]:hidden",
+		"@max-[3056px]:hidden",
+		"@max-[3312px]:hidden",
+		"@max-[3568px]:hidden",
+		"@max-[3824px]:hidden",
 	],
 };
 

@@ -2359,6 +2359,7 @@ export type GetPartiesData = {
         Kind?: PartyKind;
         Gender?: PartyGender;
         ExcludeNoAlbums?: boolean;
+        ExcludeNoImage?: boolean;
         Sort?: ListSortOption;
         Limit?: number | string;
     };
