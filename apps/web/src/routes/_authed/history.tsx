@@ -163,7 +163,6 @@ function HistoryPage() {
 					fallbackIcon={<HistoryIcon className="size-1/3" />}
 				/>
 				<div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-2">
-					<p className="text-xs text-muted-foreground">Library</p>
 					<h1 className="text-3xl font-bold tracking-tight lg:text-4xl">
 						Listening history
 					</h1>

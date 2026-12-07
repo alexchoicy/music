@@ -141,7 +141,7 @@ function RouteComponent() {
 
 	return (
 		<main className="flex min-h-full w-full min-w-0 flex-col gap-6 p-4 sm:p-6">
-			<PageHeader eyebrow="Uploads" title="Dropbox" />
+			<PageHeader title="Dropbox" />
 
 			<UploadDropZone
 				accept={{ "audio/*": [] }}

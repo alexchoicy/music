@@ -27,7 +27,7 @@ function RouteComponent() {
 
 	return (
 		<main className="flex min-h-full w-full min-w-0 flex-col gap-7 p-4 sm:p-6">
-			<PageHeader eyebrow="Account" title="Settings" />
+			<PageHeader title="Settings" />
 
 			<Tabs
 				onValueChange={(value) =>

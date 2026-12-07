@@ -47,6 +47,7 @@ import {
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
+	SidebarTrigger,
 	useSidebar,
 } from "#/components/base/sidebar";
 import {
@@ -69,7 +70,6 @@ type NavigationItem = {
 	to: Exclude<FileRouteTypes["to"], "/login">;
 	// Matches the shortcut registered in the authed layout.
 	hotkey?: string;
-	uploader?: boolean;
 	exact?: boolean;
 };
 
@@ -78,11 +78,14 @@ const mainNavigation = [
 	{ label: "Albums", icon: Disc3Icon, to: "/albums", hotkey: "2" },
 	{ label: "Parties", icon: UsersRoundIcon, to: "/parties", hotkey: "3" },
 	{ label: "Concerts", icon: MicVocalIcon, to: "/concerts", hotkey: "4" },
-	{ label: "Create", icon: CirclePlusIcon, to: "/create", uploader: true },
-	{ label: "Dropbox", icon: InboxIcon, to: "/dropbox", uploader: true },
 	// A playlist page highlights that playlist in the Playlists group instead.
 	{ label: "Playlists", icon: ListMusicIcon, to: "/playlists", exact: true },
 	{ label: "History", icon: HistoryIcon, to: "/history" },
+] satisfies NavigationItem[];
+
+const uploadNavigation = [
+	{ label: "Create", icon: CirclePlusIcon, to: "/create" },
+	{ label: "Dropbox", icon: InboxIcon, to: "/dropbox" },
 ] satisfies NavigationItem[];
 
 export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
@@ -98,20 +101,23 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 	}
 
 	return (
-		<Sidebar>
+		<Sidebar collapsible="icon">
 			<SidebarHeader>
-				<div className="flex items-center justify-between gap-2 px-1">
+				<div className="flex items-center justify-between gap-2 px-1 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:px-0">
 					<Link
 						className="flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
 						onClick={closeMobileSidebar}
 						to="/"
 					>
 						<AppMark />
-						<span className="text-base font-semibold text-foreground">
+						<span className="text-base font-semibold text-foreground group-data-[collapsible=icon]:hidden">
 							Music
 						</span>
 					</Link>
-					{canUpload && <UploadStatus onNavigate={closeMobileSidebar} />}
+					<div className="flex items-center group-data-[collapsible=icon]:flex-col">
+						{canUpload && <UploadStatus onNavigate={closeMobileSidebar} />}
+						{!isMobile && <SidebarTrigger />}
+					</div>
 				</div>
 				<SidebarMenuButton
 					aria-keyshortcuts="Control+K"
@@ -120,6 +126,7 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 						onOpenSearch();
 					}}
 					size="sm"
+					tooltip="Search"
 					variant="outline"
 				>
 					<SearchIcon aria-hidden="true" />
@@ -138,46 +145,38 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 				<SidebarGroup>
 					<nav aria-label="Main">
 						<SidebarMenu>
-							{mainNavigation.map((item) => {
-								if (item.uploader && !canUpload) return null;
-								return (
-									<SidebarMenuItem key={item.to}>
-										<SidebarMenuButton
-											aria-keyshortcuts={item.hotkey}
-											onClick={closeMobileSidebar}
-											render={
-												<Link
-													activeOptions={{
-														exact: item.exact ?? item.to === "/",
-													}}
-													activeProps={{
-														"aria-current": "page",
-														"data-active": "true",
-													}}
-													to={item.to}
-												/>
-											}
-										>
-											<item.icon aria-hidden="true" />
-											<span className="truncate">{item.label}</span>
-											{item.hotkey && (
-												<Kbd
-													aria-hidden="true"
-													className="ms-auto hidden md:inline-flex"
-												>
-													{item.hotkey}
-												</Kbd>
-											)}
-										</SidebarMenuButton>
-									</SidebarMenuItem>
-								);
-							})}
+							{mainNavigation.map((item) => (
+								<NavigationLink
+									item={item}
+									key={item.to}
+									onNavigate={closeMobileSidebar}
+								/>
+							))}
 						</SidebarMenu>
 					</nav>
 				</SidebarGroup>
 
-				{playlists.length > 0 && (
+				{canUpload && (
 					<SidebarGroup>
+						<SidebarGroupLabel className="group-data-[collapsible=icon]:-mt-5">
+							Upload
+						</SidebarGroupLabel>
+						<SidebarGroupContent>
+							<SidebarMenu>
+								{uploadNavigation.map((item) => (
+									<NavigationLink
+										item={item}
+										key={item.to}
+										onNavigate={closeMobileSidebar}
+									/>
+								))}
+							</SidebarMenu>
+						</SidebarGroupContent>
+					</SidebarGroup>
+				)}
+
+				{playlists.length > 0 && (
+					<SidebarGroup className="group-data-[collapsible=icon]:hidden">
 						<SidebarGroupLabel>Playlists</SidebarGroupLabel>
 						<SidebarGroupContent>
 							<SidebarMenu>
@@ -234,6 +233,39 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 	);
 }
 
+function NavigationLink({
+	item,
+	onNavigate,
+}: {
+	item: NavigationItem;
+	onNavigate: () => void;
+}) {
+	return (
+		<SidebarMenuItem>
+			<SidebarMenuButton
+				aria-keyshortcuts={item.hotkey}
+				onClick={onNavigate}
+				tooltip={item.label}
+				render={
+					<Link
+						activeOptions={{ exact: item.exact ?? item.to === "/" }}
+						activeProps={{ "aria-current": "page", "data-active": "true" }}
+						to={item.to}
+					/>
+				}
+			>
+				<item.icon aria-hidden="true" />
+				<span className="truncate">{item.label}</span>
+				{item.hotkey && (
+					<Kbd aria-hidden="true" className="ms-auto hidden md:inline-flex">
+						{item.hotkey}
+					</Kbd>
+				)}
+			</SidebarMenuButton>
+		</SidebarMenuItem>
+	);
+}
+
 function AccountMenu({ onNavigate }: { onNavigate: () => void }) {
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -264,7 +296,11 @@ function AccountMenu({ onNavigate }: { onNavigate: () => void }) {
 				</span>
 				<span className="font-semibold text-foreground">{displayName}</span>
 			</SidebarMenuButton>
-			<MenuPopup align="start" className="w-(--anchor-width)" side="top">
+			<MenuPopup
+				align="start"
+				className="w-(--anchor-width) min-w-40"
+				side="top"
+			>
 				<MenuLinkItem onClick={onNavigate} render={<Link to="/settings" />}>
 					<Settings2Icon aria-hidden="true" />
 					Settings
