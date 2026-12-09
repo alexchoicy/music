@@ -28,7 +28,6 @@ import {
 	LIST_SORT_OPTIONS,
 } from "#/enums/listSortEnums";
 import type { ListSortOption } from "#/enums/listSortEnums";
-import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { concertQueries } from "#/lib/queries/concert.queries";
 import type { ConcertQuery } from "#/lib/queries/concert.queries";
 
@@ -78,12 +77,12 @@ export const Route = createFileRoute("/_authed/concerts/")({
 	component: RouteComponent,
 });
 
-function toConcertQuery(filters: ConcertSearch, search = filters.search) {
+function toConcertQuery(filters: ConcertSearch) {
 	return {
 		IsIncludeInGuestCredit:
 			filters.partyIds.length && filters.includeGuestCredit ? true : undefined,
 		PartyIds: filters.partyIds.length ? filters.partyIds : undefined,
-		Search: search || undefined,
+		Search: filters.search || undefined,
 		Sort: filters.sort,
 	} satisfies ConcertQuery;
 }
@@ -104,19 +103,17 @@ function RouteComponent() {
 	const concertGridRef = useRef<HTMLUListElement>(null);
 	useGridFocusHotkeys(concertGridRef);
 	const filters = Route.useSearch();
-	const debouncedSearch = useDebouncedValue(filters.search, 250);
 	const {
 		data: concerts,
 		isError,
 		isPending,
 	} = useQuery({
-		...concertQueries.getConcerts(toConcertQuery(filters, debouncedSearch)),
+		...concertQueries.getConcerts(toConcertQuery(filters)),
 		placeholderData: keepPreviousData,
 	});
 
 	function updateSearch(nextSearch: Partial<ConcertSearch>) {
 		void navigate({
-			replace: true,
 			search: (current) => ({ ...current, ...nextSearch }),
 		});
 	}

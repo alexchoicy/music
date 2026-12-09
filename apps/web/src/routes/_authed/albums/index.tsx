@@ -32,7 +32,6 @@ import {
 	LIST_SORT_OPTIONS,
 } from "#/enums/listSortEnums";
 import type { ListSortOption } from "#/enums/listSortEnums";
-import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { albumQueries } from "#/lib/queries/album.queries";
 import type { AlbumQuery } from "#/lib/queries/album.queries";
 import { languageQueries } from "#/lib/queries/language.queries";
@@ -104,13 +103,13 @@ export const Route = createFileRoute("/_authed/albums/")({
 	component: RouteComponent,
 });
 
-function toAlbumQuery(filters: AlbumSearch, search = filters.search) {
+function toAlbumQuery(filters: AlbumSearch) {
 	return {
 		IsIncludeInTrackCredit:
 			filters.partyIds.length && filters.includeTrackCredit ? true : undefined,
 		LanguageIds: filters.languageIds.length ? filters.languageIds : undefined,
 		PartyIds: filters.partyIds.length ? filters.partyIds : undefined,
-		Search: search || undefined,
+		Search: filters.search || undefined,
 		Sort: filters.sort,
 		Types: filters.types.length ? filters.types : undefined,
 	} satisfies AlbumQuery;
@@ -139,13 +138,12 @@ function RouteComponent() {
 	const albumGridRef = useRef<HTMLUListElement>(null);
 	const playAlbum = usePlayAlbum();
 	const filters = Route.useSearch();
-	const debouncedSearch = useDebouncedValue(filters.search, 250);
 	const {
 		data: albums,
 		isError,
 		isPending,
 	} = useQuery({
-		...albumQueries.getAlbums(toAlbumQuery(filters, debouncedSearch)),
+		...albumQueries.getAlbums(toAlbumQuery(filters)),
 		placeholderData: keepPreviousData,
 	});
 	function playFocusedAlbum(
@@ -168,7 +166,6 @@ function RouteComponent() {
 
 	function updateSearch(nextSearch: Partial<AlbumSearch>) {
 		void navigate({
-			replace: true,
 			search: (current) => ({ ...current, ...nextSearch }),
 		});
 	}

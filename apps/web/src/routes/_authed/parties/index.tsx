@@ -36,7 +36,6 @@ import {
 	PARTY_KIND_OPTIONS,
 	PARTY_TYPE_OPTIONS,
 } from "#/enums/partyEnums";
-import { useDebouncedValue } from "#/hooks/use-debounced-value";
 import { partyQueries } from "#/lib/queries/party.queries";
 import type { PartyQuery } from "#/lib/queries/party.queries";
 
@@ -111,11 +110,11 @@ export const Route = createFileRoute("/_authed/parties/")({
 	component: RouteComponent,
 });
 
-function toPartyQuery(filters: PartySearch, search = filters.search) {
+function toPartyQuery(filters: PartySearch) {
 	return {
 		Gender: filters.gender === "All" ? undefined : filters.gender,
 		Kind: filters.kind === "All" ? undefined : filters.kind,
-		Search: search || undefined,
+		Search: filters.search || undefined,
 		Sort: filters.sort,
 		Type: filters.type === "All" ? undefined : filters.type,
 		ExcludeNoAlbums: filters.excludeNoAlbums,
@@ -151,13 +150,12 @@ function RouteComponent() {
 	const playParty = usePlayParty();
 	const excludeNoAlbumsId = useId();
 	const filters = Route.useSearch();
-	const debouncedSearch = useDebouncedValue(filters.search, 250);
 	const {
 		data: parties,
 		isError,
 		isPending,
 	} = useQuery({
-		...partyQueries.getParties(toPartyQuery(filters, debouncedSearch)),
+		...partyQueries.getParties(toPartyQuery(filters)),
 		placeholderData: keepPreviousData,
 	});
 
@@ -176,7 +174,6 @@ function RouteComponent() {
 
 	function updateSearch(nextSearch: Partial<PartySearch>) {
 		void navigate({
-			replace: true,
 			search: (current) => ({ ...current, ...nextSearch }),
 		});
 	}
