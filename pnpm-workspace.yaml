@@ -5,11 +5,11 @@ allowBuilds:
   "@sentry/cli": true
   lightningcss: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vite-plus: 1.6.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
 overrides:
-  vite@*: "catalog:"
   "@hey-api/openapi-ts>typescript": "6.0.3"
+  vite@*: "catalog:"
 peerDependencyRules:
   allowAny:
     - vite

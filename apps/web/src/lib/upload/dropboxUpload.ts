@@ -23,14 +23,14 @@ function buildMetadata(metadata: IAudioMetadata): API.DropboxTrackMetadata {
 		title: common.title?.trim() || null,
 		album: common.album?.trim() || null,
 		artists: common.artists ?? [],
-		albumArtists: common.albumartists ?? [],
-		trackNumber: common.track.no,
-		trackTotal: common.track.of,
-		discNumber: common.disk.no,
-		discTotal: common.disk.of,
+		albumArtists: common.albumArtists ?? [],
+		trackNumber: common.trackNumber ?? null,
+		trackTotal: common.trackTotal ?? null,
+		discNumber: common.discNumber ?? null,
+		discTotal: common.discTotal ?? null,
 		year: common.year ?? null,
 		date: common.date ?? null,
-		genres: common.genre ?? [],
+		genres: common.genres ?? [],
 	};
 }
 

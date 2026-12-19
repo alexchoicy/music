@@ -12,9 +12,9 @@
 	"devEngines": {
 		"runtime": {
 			"name": "node",
-			"version": "26.x",
+			"version": "26.15.1",
 			"onFail": "download"
 		}
 	},
-	"packageManager": "pnpm@12.21.0"
+	"packageManager": "pnpm@12.30.1"
 }

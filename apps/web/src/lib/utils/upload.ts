@@ -150,6 +150,9 @@ async function processFile(file: File): Promise<ProcessedFileData | null> {
 		const { parseBlob } = await getMusicMetadataModule();
 		const { blake3Hash } = await hashFileStream(file);
 		const metadata = await parseBlob(file);
+		const { common } = metadata;
+		if (common.artist) common.artists ??= [common.artist];
+		if (common.albumArtist) common.albumArtists ??= [common.albumArtist];
 		console.log(metadata);
 		console.log(file);
 		let cover: CoverAsset | null = null;
